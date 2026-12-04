@@ -7,7 +7,7 @@ from core.db import get_budget_session
 from core.settings import get_settings
 from providers.base import ProviderClient, ProviderError, TTLCache
 
-log = logging.getLogger("equitylens.exa")
+log = logging.getLogger("orbis.exa")
 cache = TTLCache(max_entries=500)
 NEWS_TTL = 6 * 3600.0
 STALE_OK = 48 * 3600.0

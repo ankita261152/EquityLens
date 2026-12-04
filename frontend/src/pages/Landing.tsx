@@ -39,11 +39,11 @@ import { Sparkline } from "@/landing/Charts";
 import { CountUp } from "@/landing/CountUp";
 
 const Logo = () => (
-  <Link to="/" className="flex items-center gap-2 group" aria-label="EquityLens home">
+  <Link to="/" className="flex items-center gap-2 group" aria-label="Orbis home">
     <span className="w-8 h-8 rounded-full bg-sienna flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
       <TrendingUp className="w-4 h-4 text-peach" aria-hidden />
     </span>
-    <span className="font-serif text-xl tracking-tight text-foreground font-normal">EquityLens</span>
+    <span className="font-serif text-xl tracking-tight text-foreground font-normal">Orbis</span>
   </Link>
 );
 
@@ -255,7 +255,7 @@ const ProductDemonstration = () => (
             </div>
             <div className="bg-background rounded-full px-4 py-1 text-xs font-mono text-muted-foreground flex items-center gap-2 border border-border/80 shadow-sm max-w-sm w-full justify-center truncate">
               <span className="w-2 h-2 rounded-full bg-chart-up" />
-              equitylens.app/company/sample-co-a
+              orbis.app/company/sample-co-a
             </div>
             <div className="text-xs font-mono text-muted-foreground">NSE: SAMPLE</div>
           </div>
@@ -359,7 +359,7 @@ const WORKFLOW_STEPS = [
   {
     step: "01",
     title: "Select an Equity",
-    desc: "Search by company name or NSE ticker. EquityLens establishes connection with enabled market feeds and cached quarterly disclosures.",
+    desc: "Search by company name or NSE ticker. Orbis establishes connection with enabled market feeds and cached quarterly disclosures.",
     detail: "Over 2,000+ NSE active listings indexed with ISIN validation.",
   },
   {
@@ -390,7 +390,7 @@ const WorkflowSection = () => (
         </Reveal>
         <Reveal delay={160}>
           <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-            Eliminate hours of manual document scanning without sacrificing source rigor. See how EquityLens structures your research workflow.
+            Eliminate hours of manual document scanning without sacrificing source rigor. See how Orbis structures your research workflow.
           </p>
         </Reveal>
       </div>
@@ -428,14 +428,14 @@ const EditorialHighlight = () => (
             “An insight without an audited source is merely an <em className="italic font-normal">opinion</em>. Financial clarity demands mathematical grounding.”
           </h2>
           <p className="mt-8 text-base md:text-lg text-sienna/90 leading-relaxed font-sans max-w-2xl">
-            EquityLens does not predict stock prices or offer speculative advice. We build transparent analytical instruments that empower rigorous analysts to verify every assertion against ground-truth corporate disclosures.
+            Orbis does not predict stock prices or offer speculative advice. We build transparent analytical instruments that empower rigorous analysts to verify every assertion against ground-truth corporate disclosures.
           </p>
           <div className="mt-10 flex items-center gap-4">
             <span className="w-10 h-10 rounded-full bg-sienna text-peach flex items-center justify-center font-serif text-lg">
               §
             </span>
             <div>
-              <p className="text-sm font-medium text-sienna">EquityLens Research Council</p>
+              <p className="text-sm font-medium text-sienna">Orbis Research Council</p>
               <p className="text-xs text-sienna/75 font-mono">Published Methodology &amp; Rubric Standard</p>
             </div>
           </div>
@@ -469,7 +469,7 @@ const DarkContrastSection = () => (
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-6 text-base md:text-lg text-[#a3a6af] leading-relaxed">
-              When reviewing multi-billion dollar capital investments, hallucinations are unacceptable. EquityLens leverages deterministic document parsing combined with verifiable vector grounding to guarantee reproducibility.
+              When reviewing multi-billion dollar capital investments, hallucinations are unacceptable. Orbis leverages deterministic document parsing combined with verifiable vector grounding to guarantee reproducibility.
             </p>
           </Reveal>
 
@@ -660,7 +660,7 @@ const LandingFooter = () => (
         <div className="md:col-span-2 space-y-4">
           <Logo />
           <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
-            EquityLens provides source-linked equity analytics for NSE-listed companies. Designed for thoughtful analysts who demand evidence, auditability, and speed.
+            Orbis provides source-linked equity analytics for NSE-listed companies. Designed for thoughtful analysts who demand evidence, auditability, and speed.
           </p>
           <p className="text-xs text-muted-foreground/80 leading-relaxed font-mono">
             Informational only, not investment advice. AI-generated content can be wrong. All figures shown on public marketing surfaces are illustrative sample data.
@@ -709,7 +709,7 @@ const LandingFooter = () => (
       </div>
 
       <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-4">
-        <p>© {new Date().getFullYear()} EquityLens Analytics. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Orbis Analytics. All rights reserved.</p>
         <div className="flex items-center gap-6">
           <a href="#main-content" className="hover:text-foreground">Back to top ↑</a>
           <span>Privacy Policy</span>
@@ -722,7 +722,7 @@ const LandingFooter = () => (
 
 /** Complete Landing Page Component */
 const Landing = () => {
-  useDocumentTitle("EquityLens — Source-Linked Equity Research for NSE Companies");
+  useDocumentTitle("Orbis — Source-Linked Equity Research for NSE Companies");
 
   return (
     <div className="flex-1 bg-background text-foreground antialiased selection:bg-peach selection:text-sienna">

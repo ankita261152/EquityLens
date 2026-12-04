@@ -1,8 +1,8 @@
-# PRODUCT REQUIREMENTS DOCUMENT — EquityLens
+# PRODUCT REQUIREMENTS DOCUMENT — Orbis
 
 **Status**: Draft for engineering handoff (precedes TRD)
 **Primary source of truth**: `PROJECT_RECONSTRUCTION.md` (itself derived from `PROJECT_AUDIT.md` and `PROJECT_AUDIT_DEEP_DIVE.md`)
-**Purpose of this document**: Define the product EquityLens should become, grounded in what has actually been built, with all unresolved product decisions explicitly surfaced rather than silently resolved.
+**Purpose of this document**: Define the product Orbis should become, grounded in what has actually been built, with all unresolved product decisions explicitly surfaced rather than silently resolved.
 
 Evidence-status labels used throughout, carried directly from the reconstruction:
 - **CONFIRMED** — directly supported by audit evidence
@@ -17,9 +17,9 @@ Where this PRD makes a decision in order to remain coherent, it is explicitly la
 
 ## 1. EXECUTIVE SUMMARY
 
-EquityLens is an AI-driven equity research application. Its working core is a multi-agent analysis pipeline: given a company, three specialized AI "debater" agents (fundamental, sentiment, and alternative-data) independently evaluate the company, and a coordinator agent synthesizes their outputs into a scored, evidence-backed research scorecard. A separate retrieval-augmented Q&A ("Copilot") feature lets users ask free-form questions grounded in ingested investor-relations documents, with citations. *(CONFIRMED — reconstruction §1, §4)*
+Orbis is an AI-driven equity research application. Its working core is a multi-agent analysis pipeline: given a company, three specialized AI "debater" agents (fundamental, sentiment, and alternative-data) independently evaluate the company, and a coordinator agent synthesizes their outputs into a scored, evidence-backed research scorecard. A separate retrieval-augmented Q&A ("Copilot") feature lets users ask free-form questions grounded in ingested investor-relations documents, with citations. *(CONFIRMED — reconstruction §1, §4)*
 
-The problem this solves is the manual effort of equity research: gathering fundamentals, sentiment signals, and alternative data, then synthesizing them into a coherent view — a process EquityLens automates via parallel AI agents. *(STRONGLY INFERRED — reconstruction §2)*
+The problem this solves is the manual effort of equity research: gathering fundamentals, sentiment signals, and alternative data, then synthesizing them into a coherent view — a process Orbis automates via parallel AI agents. *(STRONGLY INFERRED — reconstruction §2)*
 
 The best-supported target user is an equity researcher or financial analyst, plausibly focused on Indian equities given the Screener.in data source; this audience inference is strong but not confirmed by any stated persona. *(STRONGLY INFERRED — reconstruction §3)*
 
@@ -32,7 +32,7 @@ The best-supported target user is an equity researcher or financial analyst, pla
 ## 2. PRODUCT DEFINITION
 
 ### Product Name
-EquityLens
+Orbis
 
 ### Product Category
 An AI-assisted equity research and analysis tool (not a trading platform, not a portfolio manager, not a general financial chatbot). *(STRONGLY INFERRED from feature set — reconstruction §4, §18)*
@@ -717,7 +717,7 @@ Freshness expectations are defined **only** for features actually included in sc
 
 ## 23. AI SAFETY / TRUST REQUIREMENTS
 
-Because EquityLens produces AI-generated financial research content, the product must communicate its outputs responsibly:
+Because Orbis produces AI-generated financial research content, the product must communicate its outputs responsibly:
 
 1. **Clearly identify AI-generated analysis as AI-generated** — the scorecard and reasoning should not be presented as if they were independently verified human research.
 2. **Always show supporting evidence** alongside conclusions — a score or answer without visible evidence is not an acceptable end state for the core features.
@@ -865,10 +865,10 @@ All recommendations above are labeled **[MINIMUM VIABLE DECISION]** where marked
 ## 32. FINAL PRD SUMMARY
 
 ### Product in One Sentence
-EquityLens is an AI-driven equity research tool that synthesizes fundamental and sentiment evidence into a scored, evidence-backed company scorecard and lets users interrogate that research through a document-grounded Copilot.
+Orbis is an AI-driven equity research tool that synthesizes fundamental and sentiment evidence into a scored, evidence-backed company scorecard and lets users interrogate that research through a document-grounded Copilot.
 
 ### MVP in One Paragraph
-The first complete usable version of EquityLens preserves the existing, genuinely functional multi-agent analysis pipeline (`/analyze`) and RAG Copilot (`/ask`), including document ingestion and peer comparison, and adds the minimum real supporting infrastructure needed to use them as a product: a real (even if initially minimal/curated) company discovery mechanism to replace the current mock data, clear presentation of the scorecard and its reasoning/evidence, visible labeling of any non-grounded Copilot fallback answers, and removal of the coordinator's current artificial confidence-inflation behavior. Market data/charts, a dedicated news feed, watchlists, real alternative-data integration, and authentication are explicitly deferred pending the product decisions in §28, not silently included or excluded.
+The first complete usable version of Orbis preserves the existing, genuinely functional multi-agent analysis pipeline (`/analyze`) and RAG Copilot (`/ask`), including document ingestion and peer comparison, and adds the minimum real supporting infrastructure needed to use them as a product: a real (even if initially minimal/curated) company discovery mechanism to replace the current mock data, clear presentation of the scorecard and its reasoning/evidence, visible labeling of any non-grounded Copilot fallback answers, and removal of the coordinator's current artificial confidence-inflation behavior. Market data/charts, a dedicated news feed, watchlists, real alternative-data integration, and authentication are explicitly deferred pending the product decisions in §28, not silently included or excluded.
 
 ### Current State
 A working AI research core (`/analyze`, `/ask`, document ingestion, peer comparison) wrapped in a largely mocked frontend (company data, prices, charts, news, watchlists) with no authentication and no deployment infrastructure.

@@ -14,7 +14,7 @@ from core import ratelimit
 from core.settings import get_settings
 from providers.base import ProviderClient, ProviderError, TTLCache
 
-log = logging.getLogger("equitylens.yahoo")
+log = logging.getLogger("orbis.yahoo")
 IST = ZoneInfo("Asia/Kolkata")
 BASE = "https://query1.finance.yahoo.com"
 VALID_RANGES = {"1mo": "1d", "3mo": "1d", "6mo": "1d", "1y": "1d", "5y": "1wk"}
@@ -59,7 +59,7 @@ def _budget() -> bool:
 def make_client(transport=None, budget: Optional[Callable[[], bool]] = _budget) -> ProviderClient:
     return ProviderClient(
         name="yahoo", base_url=BASE, timeout=8.0, max_retries=1,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; EquityLens/1.0)"}, budget=budget, transport=transport,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; Orbis/1.0)"}, budget=budget, transport=transport,
     )
 
 

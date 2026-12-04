@@ -1,6 +1,6 @@
-# EquityLens — Multi-Agent Equity Research for Indian Markets
+# Orbis — Multi-Agent Equity Research for Indian Markets
 
-EquityLens is a multi-agent research system that scrapes structured financials, ingests filings and transcripts, debates across fundamental, sentiment, and alternative data, and serves scored, source-cited equity research for Indian small and mid-cap companies.
+Orbis is a multi-agent research system that scrapes structured financials, ingests filings and transcripts, debates across fundamental, sentiment, and alternative data, and serves scored, source-cited equity research for Indian small and mid-cap companies.
 
 ## Key Features
 

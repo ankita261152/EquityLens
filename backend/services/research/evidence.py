@@ -12,7 +12,7 @@ from services import fundamentals, news
 from services.research.models import Evidence
 from services.research.rubric import Facts
 
-log = logging.getLogger("equitylens.research")
+log = logging.getLogger("orbis.research")
 MAX_NEWS = 8
 
 

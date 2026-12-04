@@ -1,4 +1,4 @@
-# EquityLens frontend
+# Orbis frontend
 
 Vite + React 18 + TypeScript + shadcn/ui + Tailwind + TanStack Query.
 

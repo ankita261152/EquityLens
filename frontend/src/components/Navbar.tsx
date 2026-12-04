@@ -36,11 +36,11 @@ const Navbar = () => {
   return (
     <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md">
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <Link to="/" className="flex items-center gap-2" aria-label="EquityLens home">
+        <Link to="/" className="flex items-center gap-2" aria-label="Orbis home">
           <div className="w-8 h-8 rounded-full bg-sienna flex items-center justify-center">
             <TrendingUp className="w-4 h-4 text-peach" />
           </div>
-          <span className="font-serif text-xl tracking-tight text-foreground">EquityLens</span>
+          <span className="font-serif text-xl tracking-tight text-foreground">Orbis</span>
           <span className="hidden sm:inline text-[10px] font-medium uppercase tracking-widest text-muted-foreground border border-border rounded-full px-2 py-0.5">AI</span>
         </Link>
 

@@ -13,7 +13,7 @@ from core.db import get_engine
 from core.logging import configure_logging
 from core.settings import get_settings
 
-log = logging.getLogger("equitylens")
+log = logging.getLogger("orbis")
 
 
 def _expected_revision():
@@ -57,7 +57,7 @@ def create_base_app() -> FastAPI:
     s = get_settings()
     docs = None if s.is_production else "/docs"
     app = FastAPI(
-        title="EquityLens API",
+        title="Orbis API",
         description="Equity research for Indian listed companies. Informational only; not investment advice.",
         lifespan=lifespan, docs_url=docs, redoc_url=None, openapi_url=None if s.is_production else "/openapi.json",
     )

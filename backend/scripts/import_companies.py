@@ -14,7 +14,7 @@ MAX_BYTES = 5_000_000
 
 
 def fetch() -> str:
-    with httpx.Client(timeout=30, headers={"User-Agent": "EquityLens/1.0 (company master import)"}) as c:
+    with httpx.Client(timeout=30, headers={"User-Agent": "Orbis/1.0 (company master import)"}) as c:
         r = c.get(URL)
         r.raise_for_status()
         if len(r.content) > MAX_BYTES:
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     db = next(get_session())
     print(import_nse_equity_list(db, rows))
     if len(sys.argv) <= 1:  # live import also loads index membership (sector + cap segment)
-        with httpx.Client(timeout=30, headers={"User-Agent": "EquityLens/1.0 (company master import)"}) as c:
+        with httpx.Client(timeout=30, headers={"User-Agent": "Orbis/1.0 (company master import)"}) as c:
             for name, slug in INDEX_URLS.items():
                 r = c.get(f"https://nsearchives.nseindia.com/content/indices/{slug}.csv")
                 r.raise_for_status()

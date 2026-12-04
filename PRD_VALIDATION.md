@@ -287,7 +287,7 @@ The PRD correctly isolates and defers all major unresolvable architectural quest
 **READY FOR TRD**
 
 ### What Is Correct
-The PRD exhibits a perfect understanding of the "Brain vs. Body" imbalance in the EquityLens codebase. It correctly scopes the MVP around the functional AI analysis and RAG pipelines while isolating the mocked frontend features (watchlists, market data, news) as explicit product decisions.
+The PRD exhibits a perfect understanding of the "Brain vs. Body" imbalance in the Orbis codebase. It correctly scopes the MVP around the functional AI analysis and RAG pipelines while isolating the mocked frontend features (watchlists, market data, news) as explicit product decisions.
 
 ### What Is Incorrect
 There are no material inaccuracies in the PRD's assessment of the codebase.

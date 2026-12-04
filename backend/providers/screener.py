@@ -19,7 +19,7 @@ def _budget() -> bool:
 
 def make_client(transport=None, budget: Optional[Callable[[], bool]] = _budget) -> ProviderClient:
     return ProviderClient(name="screener", base_url="https://www.screener.in", timeout=20.0, max_retries=1,
-                          headers={"User-Agent": "Mozilla/5.0 (compatible; EquityLens/1.0)"}, budget=budget, transport=transport)
+                          headers={"User-Agent": "Mozilla/5.0 (compatible; Orbis/1.0)"}, budget=budget, transport=transport)
 
 
 

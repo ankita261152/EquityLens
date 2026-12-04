@@ -1,4 +1,4 @@
-# EquityLens — Security audit
+# Orbis — Security audit
 
 ## Phase 2 status (2026-10-12) — read this section first
 Method: independent adversarial review (code + running uvicorn against scratch databases), reliability experiments with two processes and 240-way concurrency, git-history secret

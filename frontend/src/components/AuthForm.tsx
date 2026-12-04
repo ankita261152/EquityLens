@@ -71,7 +71,7 @@ const AuthForm = ({ mode, onSubmit }: Props) => {
           <div className="w-9 h-9 rounded-full bg-sienna flex items-center justify-center">
             <TrendingUp className="w-4 h-4 text-peach" />
           </div>
-          <span className="font-serif text-2xl tracking-tight text-foreground">EquityLens</span>
+          <span className="font-serif text-2xl tracking-tight text-foreground">Orbis</span>
         </div>
         <form onSubmit={handle} noValidate className="surface-float p-8 space-y-5" aria-label={title}>
           <h1 className="font-serif text-3xl text-foreground">{title}</h1>

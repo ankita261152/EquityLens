@@ -1,4 +1,4 @@
-# EquityLens — API inventory (reconciled against `app.routes` on 2026-10-12, 32 operations)
+# Orbis — API inventory (reconciled against `app.routes` on 2026-10-12, 32 operations)
 
 Source of truth is the code; this table was produced from the live route list and checked by the `api-inventory` and `contract` audits plus tests
 (`test_security.py::test_every_route_requires_authentication_except_the_explicit_public_allowlist` fails if a route becomes public by accident).

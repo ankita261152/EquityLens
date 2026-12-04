@@ -16,7 +16,7 @@ from providers.base import ProviderError
 from services.research import agents, evidence as ev_mod, rubric
 from services.research.models import (DISCLAIMER, METHOD_NOTE, Criterion, Dimension, Evidence, Overall, Refinement, ResearchOut)
 
-log = logging.getLogger("equitylens.research")
+log = logging.getLogger("orbis.research")
 RUBRIC_VERSION = "1"
 MAX_REFINEMENT_ROUNDS = 1  # hard ceiling is 2; default 1 to respect provider token limits
 REUSE_WINDOW = timedelta(hours=24)

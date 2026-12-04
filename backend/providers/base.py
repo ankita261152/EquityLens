@@ -18,7 +18,7 @@ from typing import Any, Callable, Dict, Generic, Optional, Tuple, TypeVar
 
 import httpx
 
-log = logging.getLogger("equitylens.providers")
+log = logging.getLogger("orbis.providers")
 T = TypeVar("T")
 
 

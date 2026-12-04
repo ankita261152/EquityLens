@@ -20,7 +20,7 @@ from core.settings import get_settings
 from core.orm import AuthSession
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-log = logging.getLogger("equitylens.auth")
+log = logging.getLogger("orbis.auth")
 WINDOW = 900
 
 

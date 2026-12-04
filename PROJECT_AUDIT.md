@@ -3,10 +3,10 @@
 ## PART 1 — REPOSITORY OVERVIEW
 
 ### Structure
-- **Project Root**: `./EquityLens`
-- **Frontend Directory**: `./EquityLens/frontend`
+- **Project Root**: `./Orbis`
+- **Frontend Directory**: `./Orbis/frontend`
   - Purpose: Houses the user interface, written in React and Vite. It contains the routing, components, pages, and API integration.
-- **Backend Directory**: `./EquityLens/backend`
+- **Backend Directory**: `./Orbis/backend`
   - Purpose: Houses the FastAPI server, multi-agent logic, RAG pipeline, scrapers, and database interactions.
 
 ### High-level Tree

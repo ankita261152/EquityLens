@@ -24,7 +24,7 @@ from core.settings import get_settings
 from providers.base import ProviderError
 from services.research import service
 
-log = logging.getLogger("equitylens.research.jobs")
+log = logging.getLogger("orbis.research.jobs")
 _slots: Optional[threading.BoundedSemaphore] = None
 _slots_n = 0
 _guard = threading.Lock()

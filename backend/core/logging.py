@@ -25,10 +25,10 @@ class _RedactingFormatter(logging.Formatter):
 
 def configure_logging(level: int = logging.INFO) -> None:
     root = logging.getLogger()
-    if any(getattr(h, "_equitylens", False) for h in root.handlers):
+    if any(getattr(h, "_orbis", False) for h in root.handlers):
         return
     handler = logging.StreamHandler(sys.stdout)
-    handler._equitylens = True  # type: ignore[attr-defined]
+    handler._orbis = True  # type: ignore[attr-defined]
     handler.setFormatter(_RedactingFormatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
     root.addHandler(handler)
     root.setLevel(level)

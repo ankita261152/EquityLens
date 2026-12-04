@@ -33,7 +33,7 @@ class FinancialsOut(BaseModel):
     retrieved_at: Optional[str]
     stale: bool
     refresh_error: Optional[str] = None
-    notice: str = "Reported figures as published by the source; not audited by EquityLens. Units are shown only where the source states them."
+    notice: str = "Reported figures as published by the source; not audited by Orbis. Units are shown only where the source states them."
 
 
 @router.get("/{company_id}/financials", response_model=FinancialsOut, dependencies=[Depends(per_user("financials"))])

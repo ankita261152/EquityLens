@@ -1,4 +1,4 @@
-# EquityLens
+# Orbis
 
 Equity research for **NSE-listed Indian companies**: company search, headline news, AI-assisted research with visible sources, a source-grounded Copilot, and
 per-user watchlists. When licensed/permitted sources are enabled it also shows delayed prices/charts and reported financials with side-by-side comparison.

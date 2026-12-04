@@ -69,7 +69,7 @@ test.describe("UI quality", () => {
     const nav = page.getByRole("navigation", { name: "Main" });
     await expect(nav).toBeVisible();
     const vp = page.viewportSize()!;
-    for (const name of ["EquityLens home", "Discover", "Watchlists"]) {
+    for (const name of ["Orbis home", "Discover", "Watchlists"]) {
       const link = nav.getByRole("link", { name });
       await expect(link).toBeVisible();
       const box = (await link.boundingBox())!;

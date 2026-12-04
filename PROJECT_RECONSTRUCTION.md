@@ -1,6 +1,6 @@
-# PROJECT RECONSTRUCTION — EquityLens
+# PROJECT RECONSTRUCTION — Orbis
 
-**Purpose of this document**: Reconstruct, from existing evidence only, what EquityLens appears to be, what it does today, what it appears intended to do, and what remains unknown or requires a product decision. This document does **not** define requirements, a PRD, a TRD, or an implementation plan. It is the evidentiary foundation those later stages will build on.
+**Purpose of this document**: Reconstruct, from existing evidence only, what Orbis appears to be, what it does today, what it appears intended to do, and what remains unknown or requires a product decision. This document does **not** define requirements, a PRD, a TRD, or an implementation plan. It is the evidentiary foundation those later stages will build on.
 
 **Sources of evidence**:
 - `PROJECT_AUDIT.md` (Stage 1 — initial repository audit)
@@ -33,15 +33,15 @@ No other direct contradictions were found. The deep dive is best read as a super
 
 ## 1. EXECUTIVE PRODUCT RECONSTRUCTION
 
-### What is EquityLens?
+### What is Orbis?
 
-Based on the evidence, EquityLens is a web application consisting of a React/TypeScript frontend and a FastAPI/Python backend, built around a **multi-agent AI equity research pipeline**. A user can submit a company and receive an AI-generated research scorecard produced by three "debater" agents (fundamental, sentiment, alternative-data) whose outputs are synthesized by a coordinator agent, plus a document-grounded Q&A ("Copilot") feature backed by a RAG pipeline over ingested investor-relations PDFs. *(CONFIRMED — `PROJECT_AUDIT.md` Parts 3, 5, 15; `PROJECT_AUDIT_DEEP_DIVE.md` Sections 2, 4, 5, 6)*
+Based on the evidence, Orbis is a web application consisting of a React/TypeScript frontend and a FastAPI/Python backend, built around a **multi-agent AI equity research pipeline**. A user can submit a company and receive an AI-generated research scorecard produced by three "debater" agents (fundamental, sentiment, alternative-data) whose outputs are synthesized by a coordinator agent, plus a document-grounded Q&A ("Copilot") feature backed by a RAG pipeline over ingested investor-relations PDFs. *(CONFIRMED — `PROJECT_AUDIT.md` Parts 3, 5, 15; `PROJECT_AUDIT_DEEP_DIVE.md` Sections 2, 4, 5, 6)*
 
 The application's central, genuinely functional capability is this AI research pipeline: it scrapes real financial data (Screener.in), runs live LLM calls (Grok, Gemini), performs real news search (Exa) and document scraping (Firecrawl), stores structured data in PostgreSQL and semantic chunks in ChromaDB, and returns a synthesized, cited analysis. *(CONFIRMED)*
 
 What is distinctive about the current implementation is the sharp split between this AI core and everything else. The application presents itself visually as a complete SaaS-style research dashboard (landing page with company movers, company detail pages with charts/news/financials, watchlist management), but nearly all of that surrounding "dashboard" experience — company identity, prices, candlestick charts, news, and watchlists — is sourced entirely from a static local file (`dummyData.ts`), not from any backend or database. *(CONFIRMED — `PROJECT_AUDIT_DEEP_DIVE.md` Sections 2, 3, 9, 13)*
 
-EquityLens is **not**, as currently implemented, a standard CRUD-backed SaaS product. It is an AI research engine with a mocked application shell around it. *(CONFIRMED per deep dive Section 20: "What We Can Confidently Say")*
+Orbis is **not**, as currently implemented, a standard CRUD-backed SaaS product. It is an AI research engine with a mocked application shell around it. *(CONFIRMED per deep dive Section 20: "What We Can Confidently Say")*
 
 ---
 
@@ -336,7 +336,7 @@ The functioning AI research engine: the scraping pipeline, the three debater age
 The surrounding application infrastructure a user would expect from a research dashboard: company identity and listing, pricing and charts, news, watchlists, and (by implication) accounts. This layer is, per the evidence, "entirely simulated." *(CONFIRMED — `PROJECT_AUDIT_DEEP_DIVE.md` §1, §20)*
 
 ### Consequences of this imbalance
-- A user cannot currently use EquityLens for anything except: analyzing one company at a time via `/analyze`, and asking questions about it via `/ask`. Every other visible feature (browsing companies, tracking prices, managing watchlists) is non-functional beyond the visual layer.
+- A user cannot currently use Orbis for anything except: analyzing one company at a time via `/analyze`, and asking questions about it via `/ask`. Every other visible feature (browsing companies, tracking prices, managing watchlists) is non-functional beyond the visual layer.
 - The apparent breadth of the product (dashboard, watchlists, charts) does not reflect the actual breadth of what has been built — this is the central risk a PRD/TRD stage will need to resolve: whether to build out the "body" to match the "brain," or to scope the product down to what the brain already does well.
 - Any completion-percentage read of the project purely from the frontend would be misleading; the frontend looks far more complete than the backend that would need to support it.
 
@@ -460,13 +460,13 @@ RC-015, RC-016 (and, by extension, whether RC-011/RC-012 can become real require
 # PRD INPUT PACKAGE
 
 ## Product Definition
-EquityLens is a multi-agent AI equity research system with a working backend pipeline (`/analyze`, `/ask`) that scrapes real financial data, runs specialized LLM "debater" agents, synthesizes a scored research output, and answers grounded follow-up questions via RAG. It is currently wrapped in a frontend that visually presents a fuller SaaS-style research dashboard (company browsing, pricing/charts, news, watchlists), but that surrounding layer is presently mocked and non-functional beyond the two core AI endpoints.
+Orbis is a multi-agent AI equity research system with a working backend pipeline (`/analyze`, `/ask`) that scrapes real financial data, runs specialized LLM "debater" agents, synthesizes a scored research output, and answers grounded follow-up questions via RAG. It is currently wrapped in a frontend that visually presents a fuller SaaS-style research dashboard (company browsing, pricing/charts, news, watchlists), but that surrounding layer is presently mocked and non-functional beyond the two core AI endpoints.
 
 ## Target User
 Best supported: an equity researcher or financial analyst, likely focused on Indian equities (given Screener.in as the data source). Individual-investor framing is plausible from the UI shape but not independently confirmed. Treat audience as STRONGLY INFERRED, not CONFIRMED.
 
 ## Problem
-Manual equity research — gathering fundamentals, sentiment, and alternative signals, then synthesizing a view — is time-consuming. EquityLens attempts to automate the synthesis step using parallel AI "debater" agents reconciled by a coordinator.
+Manual equity research — gathering fundamentals, sentiment, and alternative signals, then synthesizing a view — is time-consuming. Orbis attempts to automate the synthesis step using parallel AI "debater" agents reconciled by a coordinator.
 
 ## Core Value Proposition
 A synthesized, evidence-backed, per-dimension research scorecard for a company, plus the ability to interrogate that research conversationally with citations.
@@ -545,7 +545,7 @@ RC-007 through RC-012 (see Section 19) — these describe UI-implied intent, not
 - Overall MVP scope: whether the product ships as an AI-analysis-only tool, or as the fuller dashboard the frontend currently implies.
 
 ## Most Likely Product Definition
-Based strictly on the evidence, EquityLens is currently a working proof-of-concept for an AI-driven, multi-agent equity research and Q&A engine — capable of producing a synthesized, evidence-backed research scorecard for a company and answering grounded follow-up questions — wrapped in a frontend that visually simulates a more complete equity-research SaaS dashboard whose supporting data (company listings, pricing, news, and watchlists) does not yet exist in any real, backend-connected form.
+Based strictly on the evidence, Orbis is currently a working proof-of-concept for an AI-driven, multi-agent equity research and Q&A engine — capable of producing a synthesized, evidence-backed research scorecard for a company and answering grounded follow-up questions — wrapped in a frontend that visually simulates a more complete equity-research SaaS dashboard whose supporting data (company listings, pricing, news, and watchlists) does not yet exist in any real, backend-connected form.
 
 ## Recommended Basis for PRD
 The PRD stage should treat Sections 4, 5, 7, 9–14, and 19 (Confirmed and Inferred requirement candidates) of this document as its primary grounded input — particularly the CONFIRMED-status capabilities (`/analyze`, `/ask`, ingestion, peer comparison) as the definite starting scope. The INFERRED-status frontend-implied features (search, pricing/charts, news, watchlists) should be carried forward as candidate scope items requiring explicit product decisions, not as pre-approved requirements. The POSSIBLE items (real alternative-data integration, genuine coordinator refinement) and the PRODUCT DECISION REQUIRED items (authentication, market data vendor, deployment model, MVP scope) should be explicitly surfaced to the product owner for resolution before the PRD finalizes scope — none of them should be silently assumed one way or the other.

@@ -17,7 +17,7 @@ from core.orm import Company, FinancialFact, Listing
 from providers import screener
 from providers.base import ProviderError
 
-log = logging.getLogger("equitylens.fundamentals")
+log = logging.getLogger("orbis.fundamentals")
 SOURCE = "Screener.in"
 STATEMENTS = {"quarters": "quarterly_results", "profit-loss": "profit_loss", "balance-sheet": "balance_sheet",
               "cash-flow": "cash_flow", "ratios": "ratios", "shareholding": "shareholding"}

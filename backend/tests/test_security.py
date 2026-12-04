@@ -179,7 +179,7 @@ def test_ready_reports_schema_mismatch_without_leaking_revisions(app, client, db
 def test_proxy_chain_probe_is_off_by_default_and_logs_only_when_enabled(client, caplog, monkeypatch):
     import logging
     from core.settings import get_settings
-    caplog.set_level(logging.WARNING, logger="equitylens")
+    caplog.set_level(logging.WARNING, logger="orbis")
     client.get("/api/v1/capabilities", headers={"X-Forwarded-For": "9.9.9.9"})
     assert "proxy-chain probe" not in caplog.text
     from core.app import create_base_app

@@ -4,7 +4,7 @@ Dimensions: **Fundamentals**, **News sentiment**, **Alternative / ownership sign
 
 - **Fundamentals** = mean of available criteria (≥2 needed), piecewise-linear: revenue growth YoY (−10%→0, 0→40, 10→60, 25→100); net profit
   growth YoY (same, needs positive base); OPM change YoY (−5pp→0, 0→50, +5pp→100); ROCE latest FY (5→0, 15→60, 25→100); borrowings/equity
-  (0→100, 0.5→70, 1→40, 2→0). Thresholds are EquityLens heuristics, not valuation models.
+  (0→100, 0.5→70, 1→40, 2→0). Thresholds are Orbis heuristics, not valuation models.
 - **Alternative** = promoter holding change over 4 quarters (−5pp→0, 0→55, +3pp→100) and FII+DII change (−5→0, 0→50, +5→100). Hiring, web traffic and
   MCA signals are **not measured** and are listed as such, never treated as neutral.
 - **Sentiment** = 50 + 50·(positive−negative)/labelled, where a language model labels each retrieved article; ≥2 articles required.

@@ -25,7 +25,7 @@ UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 
 _hasher = PasswordHasher()  # Argon2id defaults (~64 MiB, t=3)
 # Verified against when the account does not exist, to keep login timing uniform.
-_DUMMY_HASH = _hasher.hash("equitylens-dummy-password")
+_DUMMY_HASH = _hasher.hash("orbis-dummy-password")
 _hash_slots = threading.BoundedSemaphore(get_settings().hash_concurrency)
 
 

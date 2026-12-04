@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-This document represents a deep-dive verification of the EquityLens codebase. The primary finding is that EquityLens is a structurally imbalanced application: it possesses a highly sophisticated, multi-agent AI backend that genuinely works, but its standard web application features (data fetching, watchlists, user state, core market data) are entirely simulated on the frontend using local mock data. 
+This document represents a deep-dive verification of the Orbis codebase. The primary finding is that Orbis is a structurally imbalanced application: it possesses a highly sophisticated, multi-agent AI backend that genuinely works, but its standard web application features (data fetching, watchlists, user state, core market data) are entirely simulated on the frontend using local mock data. 
 
 The `/analyze` and `/ask` pipelines are real and complex, executing live scraping and LLM generation. However, the foundational data (e.g., historical prices, news, company lists) lacks a backend infrastructure.
 
@@ -305,8 +305,8 @@ API Response
 
 ## 20. Final Findings
 
-### What We Can Confidently Say About EquityLens
-EquityLens currently exists as a functional **Proof-of-Concept for an AI-driven equity research engine**, wrapped in a frontend mockup of a SaaS dashboard. The "brain" of the application (scraping financial tables, running agent debates, and executing RAG queries) works. The "body" of the application (user accounts, persistent watchlists, live stock charts, news feeds) is entirely simulated.
+### What We Can Confidently Say About Orbis
+Orbis currently exists as a functional **Proof-of-Concept for an AI-driven equity research engine**, wrapped in a frontend mockup of a SaaS dashboard. The "brain" of the application (scraping financial tables, running agent debates, and executing RAG queries) works. The "body" of the application (user accounts, persistent watchlists, live stock charts, news feeds) is entirely simulated.
 
 ### What Is Already Working
 - `POST /analyze`: Scraping, Fundamental/Sentiment agents, Coordinator output.

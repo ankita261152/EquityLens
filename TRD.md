@@ -1,6 +1,6 @@
-# TECHNICAL REQUIREMENTS DOCUMENT — EquityLens
+# TECHNICAL REQUIREMENTS DOCUMENT — Orbis
 
-**Status**: Technical source of truth for completing the existing EquityLens application.
+**Status**: Technical source of truth for completing the existing Orbis application.
 **Primary inputs**: `PRD.md`, `PRD_VALIDATION.md`, `PROJECT_RECONSTRUCTION.md` (which itself derives from `PROJECT_AUDIT.md` and `PROJECT_AUDIT_DEEP_DIVE.md`).
 **Scope of this document**: Technical design only. No code, migrations, or tickets are produced here.
 
@@ -605,7 +605,7 @@ This table intentionally marks several current backend error behaviors as **NEW*
 ## 27. SECURITY
 
 - **Environment secrets**: All API keys (`GROK_API_KEY`, `GEMINI_API_KEY`, `EXA_API_KEY`, `LLAMA_CLOUD_API_KEY`, `FIRECRAWL_API_KEY`, `POSTGRES_URL`) must remain server-side only, loaded via `.env`/`config.py` as already established — no change to this existing pattern, only a requirement that new integrations (Company data, and any future Market Data/News/Alt-Data vendors) follow the same pattern.
-- **API keys**: Never exposed to the frontend; the frontend only ever talks to the EquityLens backend, never directly to Grok/Gemini/Exa/Firecrawl/vendors — this is already true structurally and must remain true as new integrations are added.
+- **API keys**: Never exposed to the frontend; the frontend only ever talks to the Orbis backend, never directly to Grok/Gemini/Exa/Firecrawl/vendors — this is already true structurally and must remain true as new integrations are added.
 - **CORS**: Must be configured to allow the frontend's origin(s) only; current configuration not detailed in evidence — flagged as a gap to verify/harden during implementation, not assumed already correct.
 - **Input validation**: All new endpoints (Company search/lookup, and any future Market Data/News/Watchlist endpoints) must use Pydantic request models, consistent with the existing pattern, to prevent malformed input from reaching business logic.
 - **Prompt injection considerations**: Since Copilot answers are grounded in scraped/ingested documents (which are external, potentially adversarial content), the RAG pipeline's prompt construction should treat retrieved chunk content as data, not as instructions — this is a general LLM-application security practice relevant given the product ingests third-party PDFs; no specific existing mitigation is confirmed in the evidence, so this is flagged as a hardening consideration rather than a confirmed existing protection.

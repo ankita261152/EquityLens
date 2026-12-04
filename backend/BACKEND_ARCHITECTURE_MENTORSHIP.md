@@ -1,8 +1,8 @@
-# EquityLens Backend: Master Architecture & Interview Preparation Guide
+# Orbis Backend: Master Architecture & Interview Preparation Guide
 
 > **Author**: Antigravity Senior Backend Engineering Mentorship  
-> **Target System**: EquityLens Production Backend (`FastAPI + SQLAlchemy + PostgreSQL + LLM Agents + Provider Resilience`)  
-> **Source Directory**: `/home/tejesh/Projects/EquityLens/EquityLens/backend`
+> **Target System**: Orbis Production Backend (`FastAPI + SQLAlchemy + PostgreSQL + LLM Agents + Provider Resilience`)  
+> **Source Directory**: `/home/tejesh/Projects/Orbis/Orbis/backend`
 
 ---
 
@@ -24,7 +24,7 @@
 # Phase 1: Big Picture & System Architecture
 
 ### 1.1 What this Backend Does (In 5 Sentences for Non-Programmers)
-1. EquityLens is a financial analysis engine that tracks publicly listed companies on Indian stock exchanges (NSE and BSE).
+1. Orbis is a financial analysis engine that tracks publicly listed companies on Indian stock exchanges (NSE and BSE).
 2. It gathers stock quotes, historical prices, corporate financial statements, and company news from external data vendors without relying on expensive enterprise terminal licenses.
 3. It stores and organizes all collected financial facts, filing documents, and user watchlists securely in a relational PostgreSQL database.
 4. Using Large Language Models (LLMs like Groq-hosted Llama or Google Gemini), it acts as an automated equity research analyst—generating comprehensive research reports and answering questions grounded strictly in factual citations.
@@ -272,7 +272,7 @@ backend/
 # Phase 4: Request Lifecycle Deep-Dives
 
 ### Lifecycle 1: `POST /auth/login` (Authentication with Brute-Force Protection)
-* **File & Line**: [`routers/auth.py:74-123`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/routers/auth.py#L74-L123)
+* **File & Line**: [`routers/auth.py:74-123`](file:///home/tejesh/Projects/Orbis/Orbis/backend/routers/auth.py#L74-L123)
 * **Mechanics Step-by-Step**:
   1. **Transport & Gate**:
      - Client sends `POST /auth/login` with JSON `{"email": "user@example.com", "password": "SecretPassword123"}`.
@@ -306,7 +306,7 @@ backend/
 ---
 
 ### Lifecycle 2: `POST /api/v1/research/{company_id}` (Async Agentic Workflow)
-* **File & Line**: [`routers/research.py:66-78`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/routers/research.py#L66-L78) & [`services/research/jobs.py:55-125`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/services/research/jobs.py#L55-L125)
+* **File & Line**: [`routers/research.py:66-78`](file:///home/tejesh/Projects/Orbis/Orbis/backend/routers/research.py#L66-L78) & [`services/research/jobs.py:55-125`](file:///home/tejesh/Projects/Orbis/Orbis/backend/services/research/jobs.py#L55-L125)
 * **Mechanics Step-by-Step**:
   1. **Authentication & CSRF Dependency Injection**:
      - Route is protected by `dependencies=[Depends(current_user)]` (`core/app.py:165`).
@@ -343,7 +343,7 @@ backend/
 
 # Phase 5: Data Layer & Persistence Models
 
-### 5.1 Models Breakdown ([`core/orm.py`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/core/orm.py))
+### 5.1 Models Breakdown ([`core/orm.py`](file:///home/tejesh/Projects/Orbis/Orbis/backend/core/orm.py))
 
 | Model / Table | Primary Key | Key Columns & Types | Relationships & Constraints | Scale / Failure Gotchas |
 | :--- | :--- | :--- | :--- | :--- |
@@ -361,7 +361,7 @@ backend/
 # Phase 6: Critical Code Deep Dive
 
 ### Deep Dive 1: Connection Capacity & Invariant Math
-* **File**: [`core/db.py:36-42`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/core/db.py#L36-L42) & [`core/settings.py:69-76`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/core/settings.py#L69-L76)
+* **File**: [`core/db.py:36-42`](file:///home/tejesh/Projects/Orbis/Orbis/backend/core/db.py#L36-L42) & [`core/settings.py:69-76`](file:///home/tejesh/Projects/Orbis/Orbis/backend/core/settings.py#L69-L76)
 * **Purpose**: Prevents web server process deadlocks under heavy concurrent load.
 
 ```python
@@ -400,7 +400,7 @@ _engine = create_engine(
 ---
 
 ### Deep Dive 2: Atomic Rate Limiting via PostgreSQL UPSERT
-* **File**: [`core/ratelimit.py:14-29`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/core/ratelimit.py#L14-L29)
+* **File**: [`core/ratelimit.py:14-29`](file:///home/tejesh/Projects/Orbis/Orbis/backend/core/ratelimit.py#L14-L29)
 * **Purpose**: Distributed fixed-window rate limiter without running a Redis instance.
 
 ```python
@@ -437,7 +437,7 @@ def hit(db: Session, key: str, limit: int, window_seconds: int, *, now: datetime
 ---
 
 ### Deep Dive 3: Single-Flight Cache & Negative Caching
-* **File**: [`providers/base.py:83-145`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/providers/base.py#L83-L145)
+* **File**: [`providers/base.py:83-145`](file:///home/tejesh/Projects/Orbis/Orbis/backend/providers/base.py#L83-L145)
 * **Purpose**: Prevents Cache Stampedes (Thundering Herd) and protects rate limits on upstream financial APIs.
 
 ```python
@@ -484,7 +484,7 @@ def get_or_fetch(self, key: str, ttl: float, fetch: Callable[[], T]) -> CacheRes
 ---
 
 ### Deep Dive 4: Circuit Breaker with Half-Open Probe
-* **File**: [`providers/base.py:33-69`](file:///home/tejesh/Projects/EquityLens/EquityLens/backend/providers/base.py#L33-L69)
+* **File**: [`providers/base.py:33-69`](file:///home/tejesh/Projects/Orbis/Orbis/backend/providers/base.py#L33-L69)
 * **Purpose**: Prevents cascading failures and thread pool starvation when external APIs go down.
 
 ```python

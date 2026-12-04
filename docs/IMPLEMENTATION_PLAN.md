@@ -1,4 +1,4 @@
-# EquityLens — Implementation Plan & Progress
+# Orbis — Implementation Plan & Progress
 
 Companion to `IMPLEMENTATION_AUDIT.md`. Updated as work lands; the **Progress** table is the source of truth
 for what is done. "Done" means implemented **and** verified at the level stated.

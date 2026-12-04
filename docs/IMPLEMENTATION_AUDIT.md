@@ -1,4 +1,4 @@
-# EquityLens — Implementation Audit
+# Orbis — Implementation Audit
 
 Audit date: 2026-10-12. Method: direct reading of the source tree, plus running the frontend baseline
 (`tsc`, `vitest`, `eslint`, `vite build`). Backend baseline: see §9 (status recorded there).
@@ -6,7 +6,7 @@ Everything below is **verified against source** unless marked *(unverified)*. Th
 `PROJECT_RECONSTRUCTION.md` was treated as a hypothesis, not as authority — corrections are in §10.
 
 Repository facts
-- Workspace root `…/Projects/EquityLens/EquityLens/` contains `backend/`, `frontend/`, and prior audit/PRD/TRD markdown.
+- Workspace root `…/Projects/Orbis/Orbis/` contains `backend/`, `frontend/`, and prior audit/PRD/TRD markdown.
 - **Not a git repository** (no `.git` anywhere above the workspace). There is no history to diff against or roll back to. Recommendation: `git init` + initial commit before further changes (not done unprompted).
 - Environment as found: `frontend/node_modules` absent, no backend virtualenv, no local app Postgres. "Environment setup already completed" was **not true on this machine** for dependencies. `backend/.env` exists with 12 variables set (names only inspected; values never printed).
 

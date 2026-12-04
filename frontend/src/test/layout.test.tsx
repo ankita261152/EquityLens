@@ -11,6 +11,6 @@ describe("Layout", () => {
     renderWithProviders(<Layout title="Watchlists"><p>body</p></Layout>);
     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main-content");
     expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
-    expect(document.title).toBe("Watchlists · EquityLens");
+    expect(document.title).toBe("Watchlists · Orbis");
   });
 });

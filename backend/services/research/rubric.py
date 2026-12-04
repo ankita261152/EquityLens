@@ -1,4 +1,4 @@
-"""Deterministic scoring rubric. Thresholds are EquityLens heuristics (documented in docs/RESEARCH_METHOD.md),
+"""Deterministic scoring rubric. Thresholds are Orbis heuristics (documented in docs/RESEARCH_METHOD.md),
 not valuation models. Missing inputs are skipped, never defaulted."""
 from datetime import date, timedelta
 from typing import Dict, List, Optional, Tuple

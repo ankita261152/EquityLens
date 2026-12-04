@@ -1,6 +1,6 @@
 # Contribution Guide
 
-Thanks for considering a contribution to EquityLens.
+Thanks for considering a contribution to Orbis.
 
 ## How to Contribute
 

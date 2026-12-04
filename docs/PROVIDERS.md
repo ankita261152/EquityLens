@@ -1,6 +1,6 @@
 # Providers, terms, quotas and the public-display policy
 
-EquityLens is a **public multi-user app**. A source that is fine for one person's private research is not automatically allowed to be
+Orbis is a **public multi-user app**. A source that is fine for one person's private research is not automatically allowed to be
 *displayed to other people*. This file records, per provider, what the documents literally say (fetched 2026-10-12 by research agents;
 quotes are from the cited pages and were not re-verified by a lawyer — **this is not legal advice**), how the app uses the provider, and what
 the app does about it. "Verified" = read in the provider's own text or observed by calling it; "suspected/unclear" = the text is silent or
