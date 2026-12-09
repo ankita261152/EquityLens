@@ -20,7 +20,7 @@ Source-linked equity research, financial fundamentals, market intelligence, and 
 
 <br />
 
-[Live Demo (Vercel)](https://equity-lens-ixld.vercel.app/) · [Backend API (Render)](https://equitylens-iuwl.onrender.com) · [GitHub Repository (Placeholder)](https://github.com/your-username/orbis) · [API Inventory](./docs/API_INVENTORY.md) · [Research Method](./docs/RESEARCH_METHOD.md) · [Deployment Guide](./docs/DEPLOYMENT.md)
+[Live Demo (Vercel)](https://equity-lens-ixld.vercel.app/) · [Backend API (Render)](https://equitylens-iuwl.onrender.com) · [API Inventory](./docs/API_INVENTORY.md) · [Research Method](./docs/RESEARCH_METHOD.md) · [Deployment Guide](./docs/DEPLOYMENT.md)
 
 <br />
 
